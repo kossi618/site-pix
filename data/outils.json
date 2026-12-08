@@ -70,5 +70,113 @@
       "Colle l'adresse de la page dans la barre de recherche.",
       "Choisis une date dans le calendrier pour voir la page à ce moment."
     ]
+  },
+    {
+    "id": "icann-lookup",
+    "nom": "ICANN Lookup",
+    "lien": "https://lookup.icann.org",
+    "domaine": "information-et-donnees",
+    "tache": "verifier-une-information",
+    "description": "Montre à qui appartient un nom de domaine et depuis quand il existe.",
+    "mode_emploi": [
+      "Tape le nom de domaine du site, par exemple exemple.fr.",
+      "Regarde la date de création et les informations d'enregistrement."
+    ]
+  },
+  {
+    "id": "fact-check-explorer",
+    "nom": "Google Fact Check Explorer",
+    "lien": "https://toolbox.google.com/factcheck/explorer",
+    "domaine": "information-et-donnees",
+    "tache": "verifier-une-information",
+    "description": "Cherche si une affirmation a déjà été vérifiée par des médias de fact-checking.",
+    "mode_emploi": [
+      "Tape l'affirmation ou quelques mots-clés.",
+      "Lis les vérifications proposées et leur verdict."
+    ]
+  },
+  {
+    "id": "have-i-been-pwned",
+    "nom": "Have I Been Pwned",
+    "lien": "https://haveibeenpwned.com",
+    "domaine": "protection-et-securite",
+    "tache": "proteger-ses-comptes",
+    "description": "Indique si une adresse e-mail apparaît dans des fuites de données connues.",
+    "mode_emploi": [
+      "Saisis ton adresse e-mail.",
+      "Si elle apparaît dans une fuite, change le mot de passe du compte concerné."
+    ]
+  },
+  {
+    "id": "cnil-mot-de-passe",
+    "nom": "Générateur de mot de passe de la CNIL",
+    "lien": "https://www.cnil.fr/fr/generer-un-mot-de-passe-solide",
+    "domaine": "protection-et-securite",
+    "tache": "proteger-ses-comptes",
+    "description": "Aide à créer un mot de passe solide et à comprendre ce qui le rend robuste.",
+    "mode_emploi": [
+      "Ouvre la page et utilise l'outil de génération.",
+      "Retiens les critères : longueur, variété des caractères, mot de passe unique par compte."
+    ]
+  },
+  {
+    "id": "virustotal",
+    "nom": "VirusTotal",
+    "lien": "https://www.virustotal.com",
+    "domaine": "protection-et-securite",
+    "tache": "verifier-un-lien-ou-un-fichier",
+    "description": "Analyse un lien ou un fichier avec de nombreux antivirus à la fois.",
+    "mode_emploi": [
+      "Choisis l'onglet Fichier ou URL.",
+      "Envoie le fichier ou colle le lien, puis lis le nombre de détections."
+    ]
+  },
+  {
+    "id": "photopea",
+    "nom": "Photopea",
+    "lien": "https://www.photopea.com",
+    "domaine": "creation-de-contenu",
+    "tache": "retoucher-ou-convertir",
+    "description": "Éditeur d'images en ligne gratuit, proche de Photoshop, sans installation.",
+    "mode_emploi": [
+      "Ouvre ton image depuis le menu Fichier.",
+      "Retouche-la, puis exporte-la dans le format voulu."
+    ]
+  },
+  {
+    "id": "ilovepdf",
+    "nom": "iLovePDF",
+    "lien": "https://www.ilovepdf.com",
+    "domaine": "creation-de-contenu",
+    "tache": "retoucher-ou-convertir",
+    "description": "Convertit, fusionne ou compresse des fichiers PDF en ligne.",
+    "mode_emploi": [
+      "Choisis l'opération souhaitée, par exemple convertir en PDF.",
+      "Envoie ton fichier et télécharge le résultat."
+    ]
+  },
+  {
+    "id": "wikimedia-commons",
+    "nom": "Wikimedia Commons",
+    "lien": "https://commons.wikimedia.org",
+    "domaine": "creation-de-contenu",
+    "tache": "trouver-des-images-libres",
+    "description": "Immense banque de médias dont la licence permet la réutilisation.",
+    "mode_emploi": [
+      "Cherche le sujet de l'image.",
+      "Ouvre le fichier et lis la licence et les conditions de réutilisation."
+    ]
+  },
+  {
+    "id": "pixabay",
+    "nom": "Pixabay",
+    "lien": "https://pixabay.com",
+    "domaine": "creation-de-contenu",
+    "tache": "trouver-des-images-libres",
+    "description": "Banque d'images et d'illustrations gratuites, avec des conditions d'utilisation simples.",
+    "mode_emploi": [
+      "Cherche des images avec des mots-clés.",
+      "Vérifie la licence indiquée avant de les utiliser."
+    ]
   }
 ]

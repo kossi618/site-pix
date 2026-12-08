@@ -23,6 +23,22 @@ TACHES = {
         "titre": "Vérifier une information ou un site",
         "intro": "Comment contrôler une source ou une date.",
     },
+        "proteger-ses-comptes": {
+        "titre": "Protéger ses comptes et mots de passe",
+        "intro": "Comment vérifier et renforcer la sécurité de ses comptes.",
+    },
+    "verifier-un-lien-ou-un-fichier": {
+        "titre": "Vérifier un lien ou un fichier suspect",
+        "intro": "Comment savoir si un lien ou un fichier est dangereux.",
+    },
+    "retoucher-ou-convertir": {
+        "titre": "Retoucher une image ou convertir un fichier",
+        "intro": "Comment modifier une image ou changer le format d'un document.",
+    },
+    "trouver-des-images-libres": {
+        "titre": "Trouver des images libres de droits",
+        "intro": "Où trouver des images que l'on peut réutiliser légalement.",
+    },
 }
 
 
