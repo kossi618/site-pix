@@ -1,0 +1,104 @@
+import json
+from html import escape
+from pathlib import Path
+
+RACINE = Path(__file__).parent
+DONNEES = RACINE / "data" / "outils.json"
+SORTIE = RACINE / "docs"
+
+TACHES = {
+    "geolocaliser-une-photo": {
+        "titre": "Géolocaliser une photo",
+        "intro": "Comment retrouver le lieu où une photo a été prise.",
+    },
+    "recherche-inversee-image": {
+        "titre": "Recherche inversée d'image",
+        "intro": "Comment retrouver l'origine d'une image.",
+    },
+    "lire-les-metadonnees": {
+        "titre": "Lire les métadonnées d'une photo",
+        "intro": "Comment voir la date, l'appareil et la position d'une photo.",
+    },
+    "verifier-une-information": {
+        "titre": "Vérifier une information ou un site",
+        "intro": "Comment contrôler une source ou une date.",
+    },
+}
+
+
+def charger_outils():
+    with open(DONNEES, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def page(titre, description, contenu):
+    return f"""<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{escape(titre)}</title>
+  <meta name="description" content="{escape(description)}">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><a href="index.html">Ressources Pix</a></header>
+  {contenu}
+  <footer>Site non affilié à Pix.</footer>
+</body>
+</html>"""
+
+
+def fiche_html(outil):
+    etapes = "".join(f"<li>{escape(e)}</li>" for e in outil["mode_emploi"])
+    return f"""
+    <article>
+      <h2><a href="{escape(outil['lien'])}" target="_blank" rel="noopener">{escape(outil['nom'])}</a></h2>
+      <p>{escape(outil['description'])}</p>
+      <ol>{etapes}</ol>
+    </article>"""
+
+
+def generer_page_tache(cle, infos, outils):
+    fiches = [o for o in outils if o["tache"] == cle]
+    contenu = f"""
+  <h1>{escape(infos['titre'])}</h1>
+  <p>{escape(infos['intro'])}</p>
+  {''.join(fiche_html(o) for o in fiches)}
+  <p><a href="index.html">← Toutes les tâches</a></p>"""
+    html = page(
+        f"{infos['titre']} : outils et méthode | Ressources Pix",
+        infos["intro"],
+        contenu,
+    )
+    (SORTIE / f"{cle}.html").write_text(html, encoding="utf-8")
+
+
+def generer_index(outils):
+    liens = []
+    for cle, infos in TACHES.items():
+        nb = len([o for o in outils if o["tache"] == cle])
+        if nb:
+            liens.append(
+                f'<a href="{cle}.html"><strong>{escape(infos["titre"])}</strong>'
+                f'<span>{escape(infos["intro"])}</span></a>'
+            )
+    contenu = f"""
+  <h1>Ressources pour Pix</h1>
+  <p>Les outils utiles pour traiter les questions pratiques de Pix, classés par type de tâche.</p>
+  <nav class="taches">{''.join(liens)}</nav>"""
+    html = page(
+        "Ressources pour Pix : outils et méthodes",
+        "Outils et méthodes pour réussir les épreuves pratiques de Pix.",
+        contenu,
+    )
+    (SORTIE / "index.html").write_text(html, encoding="utf-8")
+
+
+if __name__ == "__main__":
+    SORTIE.mkdir(exist_ok=True)
+    outils = charger_outils()
+    generer_index(outils)
+    for cle, infos in TACHES.items():
+        generer_page_tache(cle, infos, outils)
+    print("Site généré dans docs/")

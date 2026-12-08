@@ -1,0 +1,74 @@
+[
+  {
+    "id": "openstreetmap",
+    "nom": "OpenStreetMap",
+    "lien": "https://www.openstreetmap.org",
+    "domaine": "information-et-donnees",
+    "tache": "geolocaliser-une-photo",
+    "description": "Carte collaborative pour repérer un lieu à partir d'indices visibles.",
+    "mode_emploi": [
+      "Tape le nom du lieu ou de la rue dans la barre de recherche.",
+      "Compare les bâtiments et les routes avec la photo."
+    ]
+  },
+  {
+    "id": "tineye",
+    "nom": "TinEye",
+    "lien": "https://tineye.com",
+    "domaine": "information-et-donnees",
+    "tache": "recherche-inversee-image",
+    "description": "Retrouve d'où vient une image et où elle a été publiée.",
+    "mode_emploi": [
+      "Glisse l'image dans la zone prévue.",
+      "Consulte les résultats pour trouver la source."
+    ]
+  },
+    {
+    "id": "google-maps",
+    "nom": "Google Maps",
+    "lien": "https://www.google.com/maps",
+    "domaine": "information-et-donnees",
+    "tache": "geolocaliser-une-photo",
+    "description": "Permet de repérer un lieu et de l'explorer en vue satellite ou Street View.",
+    "mode_emploi": [
+      "Cherche le lieu ou la zone supposée dans la barre de recherche.",
+      "Passe en vue satellite ou Street View pour comparer avec la photo."
+    ]
+  },
+  {
+    "id": "google-lens",
+    "nom": "Google Lens",
+    "lien": "https://lens.google.com",
+    "domaine": "information-et-donnees",
+    "tache": "recherche-inversee-image",
+    "description": "Identifie un lieu, un objet ou une image à partir de la photo elle-même.",
+    "mode_emploi": [
+      "Importe l'image ou colle son adresse.",
+      "Regarde les résultats visuels similaires et les pages qui l'utilisent."
+    ]
+  },
+  {
+    "id": "metadata2go",
+    "nom": "Metadata2Go",
+    "lien": "https://www.metadata2go.com",
+    "domaine": "information-et-donnees",
+    "tache": "lire-les-metadonnees",
+    "description": "Affiche les métadonnées d'une photo : date, appareil, parfois les coordonnées GPS.",
+    "mode_emploi": [
+      "Envoie la photo sur le site.",
+      "Cherche les champs de date de prise de vue et de position GPS."
+    ]
+  },
+  {
+    "id": "wayback-machine",
+    "nom": "Wayback Machine",
+    "lien": "https://web.archive.org",
+    "domaine": "information-et-donnees",
+    "tache": "verifier-une-information",
+    "description": "Archive des versions anciennes de pages web, utile pour vérifier une source ou une date.",
+    "mode_emploi": [
+      "Colle l'adresse de la page dans la barre de recherche.",
+      "Choisis une date dans le calendrier pour voir la page à ce moment."
+    ]
+  }
+]
