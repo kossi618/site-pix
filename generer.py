@@ -58,6 +58,8 @@ def page(titre, description, contenu):
   <meta name="description" content="{escape(description)}">
   <link rel="stylesheet" href="style.css">
   <meta name="google-site-verification" content="1JW4u8S1OKE3u3ciZxw1cEHypC9Ni74TXUB9QNoRKU8" />
+   <meta name="google-site-verification" content="1JW4u8S1OKE3u3ciZxw1cEHypC9Ni74TXUB9QNoRKU8" />
+  <script data-goatcounter="https://kossi618-pix.goatcounter.com/count"async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
   <header><a href="index.html">Ressources Pix</a></header>
