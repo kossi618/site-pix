@@ -5,6 +5,7 @@ from pathlib import Path
 RACINE = Path(__file__).parent
 DONNEES = RACINE / "data" / "outils.json"
 SORTIE = RACINE / "docs"
+BASE_URL = "https://kossi618.github.io/site-pix/"
 
 TACHES = {
     "geolocaliser-une-photo": {
@@ -110,11 +111,24 @@ def generer_index(outils):
     )
     (SORTIE / "index.html").write_text(html, encoding="utf-8")
 
-
+def generer_sitemap(outils):
+    pages = [""] + [
+        f"{cle}.html"
+        for cle in TACHES
+        if any(o["tache"] == cle for o in outils)
+    ]
+    lignes = "".join(f"  <url><loc>{BASE_URL}{p}</loc></url>\n" for p in pages)
+    xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        f"{lignes}</urlset>\n"
+    )
+    (SORTIE / "sitemap.xml").write_text(xml, encoding="utf-8")
 if __name__ == "__main__":
     SORTIE.mkdir(exist_ok=True)
     outils = charger_outils()
     generer_index(outils)
     for cle, infos in TACHES.items():
         generer_page_tache(cle, infos, outils)
+    generer_sitemap(outils)
     print("Site généré dans docs/")
