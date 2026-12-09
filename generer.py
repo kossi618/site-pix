@@ -6,6 +6,7 @@ RACINE = Path(__file__).parent
 DONNEES = RACINE / "data" / "outils.json"
 SORTIE = RACINE / "docs"
 BASE_URL = "https://kossi618.github.io/site-pix/"
+LIEN_FORMULAIRE = "https://docs.google.com/forms/d/e/1FAIpQLSfxXrDH6cOVzBvvagxSFesfHbX2OX0yYGHlP9pBJOVpCzs9EQ/viewform"
 
 TACHES = {
     "geolocaliser-une-photo": {
@@ -64,7 +65,10 @@ def page(titre, description, contenu):
 <body>
   <header><a href="index.html">Ressources Pix</a></header>
   {contenu}
-  <footer>Site non affilié à Pix.</footer>
+    <footer>
+    Site non affilié à Pix. Statistiques de visite anonymes, sans cookies.<br>
+    <a href="{LIEN_FORMULAIRE}" target="_blank" rel="noopener">Proposer un outil ou signaler un problème</a>
+  </footer>
 </body>
 </html>"""
 
