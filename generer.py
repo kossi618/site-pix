@@ -57,6 +57,7 @@ def page(titre, description, contenu):
   <title>{escape(titre)}</title>
   <meta name="description" content="{escape(description)}">
   <link rel="stylesheet" href="style.css">
+  <meta name="google-site-verification" content="1JW4u8S1OKE3u3ciZxw1cEHypC9Ni74TXUB9QNoRKU8" />
 </head>
 <body>
   <header><a href="index.html">Ressources Pix</a></header>
