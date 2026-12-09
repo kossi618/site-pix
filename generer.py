@@ -42,6 +42,13 @@ TACHES = {
         "intro": "Où trouver des images que l'on peut réutiliser légalement.",
     },
 }
+DOMAINES = {
+    "information-et-donnees": "Information et données",
+    "communication-et-collaboration": "Communication et collaboration",
+    "creation-de-contenu": "Création de contenu",
+    "protection-et-securite": "Protection et sécurité",
+    "environnement-numerique": "Environnement numérique",
+}
 
 
 def charger_outils():
@@ -99,25 +106,35 @@ def generer_page_tache(cle, infos, outils):
 
 
 def generer_index(outils):
-    liens = []
-    for cle, infos in TACHES.items():
-        nb = len([o for o in outils if o["tache"] == cle])
-        if nb:
-            liens.append(
-                f'<a href="{cle}.html"><strong>{escape(infos["titre"])}</strong>'
-                f'<span>{escape(infos["intro"])}</span></a>'
+    blocs = []
+    for cle_dom, titre_dom in DOMAINES.items():
+        liens = []
+        for cle, infos in TACHES.items():
+            fiches = [
+                o for o in outils
+                if o["tache"] == cle and o["domaine"] == cle_dom
+            ]
+            if fiches:
+                liens.append(
+                    f'<a href="{cle}.html"><strong>{escape(infos["titre"])}</strong>'
+                    f'<span>{escape(infos["intro"])}</span></a>'
+                )
+        if liens:
+            blocs.append(
+                f'<section><h2>{escape(titre_dom)}</h2>'
+                f'<nav class="taches">{"".join(liens)}</nav></section>'
             )
+
     contenu = f"""
   <h1>Ressources pour Pix</h1>
-  <p>Les outils utiles pour traiter les questions pratiques de Pix, classés par type de tâche.</p>
-  <nav class="taches">{''.join(liens)}</nav>"""
+  <p>Les outils utiles pour traiter les questions pratiques de Pix, classés par domaine puis par type de tâche.</p>
+  {''.join(blocs)}"""
     html = page(
         "Ressources pour Pix : outils et méthodes",
         "Outils et méthodes pour réussir les épreuves pratiques de Pix.",
         contenu,
     )
     (SORTIE / "index.html").write_text(html, encoding="utf-8")
-
 def generer_sitemap(outils):
     pages = [""] + [
         f"{cle}.html"
