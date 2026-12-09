@@ -104,7 +104,32 @@ def generer_page_tache(cle, infos, outils):
     )
     (SORTIE / f"{cle}.html").write_text(html, encoding="utf-8")
 
+SCRIPT_RECHERCHE = """
+<script>
+  const champ = document.getElementById("recherche");
+  const cartes = document.querySelectorAll(".taches a");
+  const sections = document.querySelectorAll("section");
+  const aucun = document.getElementById("aucun-resultat");
 
+  const normaliser = (t) =>
+    t.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase();
+
+  champ.addEventListener("input", () => {
+    const mots = normaliser(champ.value).split(/\\s+/).filter(Boolean);
+    let visibles = 0;
+    cartes.forEach((carte) => {
+      const texte = normaliser(carte.dataset.recherche);
+      const ok = mots.every((m) => texte.includes(m));
+      carte.hidden = !ok;
+      if (ok) visibles++;
+    });
+    sections.forEach((s) => {
+      s.hidden = ![...s.querySelectorAll(".taches a")].some((c) => !c.hidden);
+    });
+    aucun.hidden = visibles > 0;
+  });
+</script>
+"""
 def generer_index(outils):
     blocs = []
     for cle_dom, titre_dom in DOMAINES.items():
@@ -115,8 +140,13 @@ def generer_index(outils):
                 if o["tache"] == cle and o["domaine"] == cle_dom
             ]
             if fiches:
+                mots = " ".join(
+                    [infos["titre"], infos["intro"]]
+                    + [o["nom"] + " " + o["description"] for o in fiches]
+                )
                 liens.append(
-                    f'<a href="{cle}.html"><strong>{escape(infos["titre"])}</strong>'
+                    f'<a href="{cle}.html" data-recherche="{escape(mots)}">'
+                    f'<strong>{escape(infos["titre"])}</strong>'
                     f'<span>{escape(infos["intro"])}</span></a>'
                 )
         if liens:
@@ -128,31 +158,13 @@ def generer_index(outils):
     contenu = f"""
   <h1>Ressources pour Pix</h1>
   <p>Les outils utiles pour traiter les questions pratiques de Pix, classés par domaine puis par type de tâche.</p>
-  {''.join(blocs)}"""
+  <input type="search" id="recherche" placeholder="Rechercher un outil ou une tâche (ex. métadonnées, VirusTotal…)" aria-label="Rechercher">
+  <p id="aucun-resultat" hidden>Aucun résultat. Essaie un autre mot, ou propose un outil avec le formulaire en bas de page.</p>
+  {''.join(blocs)}
+  {SCRIPT_RECHERCHE}"""
     html = page(
         "Ressources pour Pix : outils et méthodes",
         "Outils et méthodes pour réussir les épreuves pratiques de Pix.",
         contenu,
     )
     (SORTIE / "index.html").write_text(html, encoding="utf-8")
-def generer_sitemap(outils):
-    pages = [""] + [
-        f"{cle}.html"
-        for cle in TACHES
-        if any(o["tache"] == cle for o in outils)
-    ]
-    lignes = "".join(f"  <url><loc>{BASE_URL}{p}</loc></url>\n" for p in pages)
-    xml = (
-        '<?xml version="1.0" encoding="UTF-8"?>\n'
-        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        f"{lignes}</urlset>\n"
-    )
-    (SORTIE / "sitemap.xml").write_text(xml, encoding="utf-8")
-if __name__ == "__main__":
-    SORTIE.mkdir(exist_ok=True)
-    outils = charger_outils()
-    generer_index(outils)
-    for cle, infos in TACHES.items():
-        generer_page_tache(cle, infos, outils)
-    generer_sitemap(outils)
-    print("Site généré dans docs/")
