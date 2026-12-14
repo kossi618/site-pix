@@ -62,6 +62,7 @@ def page(titre, description, contenu):
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
   <title>{escape(titre)}</title>
   <meta name="description" content="{escape(description)}">
   <link rel="stylesheet" href="style.css">
