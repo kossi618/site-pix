@@ -15,7 +15,35 @@
   
   <h1>Ressources pour Pix</h1>
   <p>Les outils utiles pour traiter les questions pratiques de Pix, classés par domaine puis par type de tâche.</p>
-  <section><h2>Information et données</h2><nav class="taches"><a href="geolocaliser-une-photo.html"><strong>Géolocaliser une photo</strong><span>Comment retrouver le lieu où une photo a été prise.</span></a><a href="recherche-inversee-image.html"><strong>Recherche inversée d&#x27;image</strong><span>Comment retrouver l&#x27;origine d&#x27;une image.</span></a><a href="lire-les-metadonnees.html"><strong>Lire les métadonnées d&#x27;une photo</strong><span>Comment voir la date, l&#x27;appareil et la position d&#x27;une photo.</span></a><a href="verifier-une-information.html"><strong>Vérifier une information ou un site</strong><span>Comment contrôler une source ou une date.</span></a></nav></section><section><h2>Création de contenu</h2><nav class="taches"><a href="retoucher-ou-convertir.html"><strong>Retoucher une image ou convertir un fichier</strong><span>Comment modifier une image ou changer le format d&#x27;un document.</span></a><a href="trouver-des-images-libres.html"><strong>Trouver des images libres de droits</strong><span>Où trouver des images que l&#x27;on peut réutiliser légalement.</span></a></nav></section><section><h2>Protection et sécurité</h2><nav class="taches"><a href="proteger-ses-comptes.html"><strong>Protéger ses comptes et mots de passe</strong><span>Comment vérifier et renforcer la sécurité de ses comptes.</span></a><a href="verifier-un-lien-ou-un-fichier.html"><strong>Vérifier un lien ou un fichier suspect</strong><span>Comment savoir si un lien ou un fichier est dangereux.</span></a></nav></section>
+  <input type="search" id="recherche" placeholder="Rechercher un outil ou une tâche (ex. métadonnées, VirusTotal…)" aria-label="Rechercher">
+  <p id="aucun-resultat" hidden>Aucun résultat. Essaie un autre mot, ou propose un outil avec le formulaire en bas de page.</p>
+  <section><h2>Information et données</h2><nav class="taches"><a href="geolocaliser-une-photo.html" data-recherche="Géolocaliser une photo Comment retrouver le lieu où une photo a été prise. OpenStreetMap Carte collaborative pour repérer un lieu à partir d&#x27;indices visibles. Google Maps Permet de repérer un lieu et de l&#x27;explorer en vue satellite ou Street View."><strong>Géolocaliser une photo</strong><span>Comment retrouver le lieu où une photo a été prise.</span></a><a href="recherche-inversee-image.html" data-recherche="Recherche inversée d&#x27;image Comment retrouver l&#x27;origine d&#x27;une image. TinEye Retrouve d&#x27;où vient une image et où elle a été publiée. Google Lens Identifie un lieu, un objet ou une image à partir de la photo elle-même."><strong>Recherche inversée d&#x27;image</strong><span>Comment retrouver l&#x27;origine d&#x27;une image.</span></a><a href="lire-les-metadonnees.html" data-recherche="Lire les métadonnées d&#x27;une photo Comment voir la date, l&#x27;appareil et la position d&#x27;une photo. Metadata2Go Affiche les métadonnées d&#x27;une photo : date, appareil, parfois les coordonnées GPS."><strong>Lire les métadonnées d&#x27;une photo</strong><span>Comment voir la date, l&#x27;appareil et la position d&#x27;une photo.</span></a><a href="verifier-une-information.html" data-recherche="Vérifier une information ou un site Comment contrôler une source ou une date. Wayback Machine Archive des versions anciennes de pages web, utile pour vérifier une source ou une date. ICANN Lookup Montre à qui appartient un nom de domaine et depuis quand il existe. Google Fact Check Explorer Cherche si une affirmation a déjà été vérifiée par des médias de fact-checking."><strong>Vérifier une information ou un site</strong><span>Comment contrôler une source ou une date.</span></a></nav></section><section><h2>Création de contenu</h2><nav class="taches"><a href="retoucher-ou-convertir.html" data-recherche="Retoucher une image ou convertir un fichier Comment modifier une image ou changer le format d&#x27;un document. Photopea Éditeur d&#x27;images en ligne gratuit, proche de Photoshop, sans installation. iLovePDF Convertit, fusionne ou compresse des fichiers PDF en ligne."><strong>Retoucher une image ou convertir un fichier</strong><span>Comment modifier une image ou changer le format d&#x27;un document.</span></a><a href="trouver-des-images-libres.html" data-recherche="Trouver des images libres de droits Où trouver des images que l&#x27;on peut réutiliser légalement. Wikimedia Commons Immense banque de médias dont la licence permet la réutilisation. Pixabay Banque d&#x27;images et d&#x27;illustrations gratuites, avec des conditions d&#x27;utilisation simples."><strong>Trouver des images libres de droits</strong><span>Où trouver des images que l&#x27;on peut réutiliser légalement.</span></a></nav></section><section><h2>Protection et sécurité</h2><nav class="taches"><a href="proteger-ses-comptes.html" data-recherche="Protéger ses comptes et mots de passe Comment vérifier et renforcer la sécurité de ses comptes. Have I Been Pwned Indique si une adresse e-mail apparaît dans des fuites de données connues. Générateur de mot de passe de la CNIL Aide à créer un mot de passe solide et à comprendre ce qui le rend robuste."><strong>Protéger ses comptes et mots de passe</strong><span>Comment vérifier et renforcer la sécurité de ses comptes.</span></a><a href="verifier-un-lien-ou-un-fichier.html" data-recherche="Vérifier un lien ou un fichier suspect Comment savoir si un lien ou un fichier est dangereux. VirusTotal Analyse un lien ou un fichier avec de nombreux antivirus à la fois."><strong>Vérifier un lien ou un fichier suspect</strong><span>Comment savoir si un lien ou un fichier est dangereux.</span></a></nav></section>
+  
+<script>
+  const champ = document.getElementById("recherche");
+  const cartes = document.querySelectorAll(".taches a");
+  const sections = document.querySelectorAll("section");
+  const aucun = document.getElementById("aucun-resultat");
+
+  const normaliser = (t) =>
+    t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+  champ.addEventListener("input", () => {
+    const mots = normaliser(champ.value).split(/\s+/).filter(Boolean);
+    let visibles = 0;
+    cartes.forEach((carte) => {
+      const texte = normaliser(carte.dataset.recherche);
+      const ok = mots.every((m) => texte.includes(m));
+      carte.hidden = !ok;
+      if (ok) visibles++;
+    });
+    sections.forEach((s) => {
+      s.hidden = ![...s.querySelectorAll(".taches a")].some((c) => !c.hidden);
+    });
+    aucun.hidden = visibles > 0;
+  });
+</script>
+
     <footer>
     Site non affilié à Pix. Statistiques de visite anonymes, sans cookies.<br>
     <a href="https://docs.google.com/forms/d/e/1FAIpQLSfxXrDH6cOVzBvvagxSFesfHbX2OX0yYGHlP9pBJOVpCzs9EQ/viewform" target="_blank" rel="noopener">Proposer un outil ou signaler un problème</a>
