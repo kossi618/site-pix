@@ -169,20 +169,43 @@ def generer_index(outils):
     )
     (SORTIE / "index.html").write_text(html, encoding="utf-8")
 def generer_sitemap(outils):
-    pages = [""] + [
+        pages = [""] + [
         f"{cle}.html"
         for cle in TACHES
-        if any(o["tache"] == cle for o in outils)
-    ]
-    lignes = "".join(f"  <url><loc>{BASE_URL}{p}</loc></url>\n" for p in pages)
-    xml = (
+        if any(o["tache"] == cle for o in outils)] + ["a-propos.html"]
+        lignes = "".join(f"  <url><loc>{BASE_URL}{p}</loc></url>\n" for p in pages)
+        xml = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         f"{lignes}</urlset>\n"
+        )
+        (SORTIE / "sitemap.xml").write_text(xml, encoding="utf-8")
+
+def generer_a_propos():
+    contenu = f"""
+  <h1>À propos</h1>
+  <p>Ce site regroupe des outils utiles pour traiter les questions pratiques de Pix, avec un mode d'emploi court pour chacun.</p>
+  <p>Il n'est pas affilié à Pix et ne contient ni questions ni corrigés : uniquement des ressources et des méthodes.</p>
+  <p>Il est réalisé et mis à jour par un étudiant en informatique. Les statistiques de visite sont anonymes et sans cookies.</p>
+  <p>Un outil manque ou un lien est cassé ? <a href="{LIEN_FORMULAIRE}" target="_blank" rel="noopener">Dis-le-moi avec ce formulaire</a>.</p>"""
+    html = page(
+        "À propos | Ressources Pix",
+        "À propos du site de ressources pour Pix.",
+        contenu,
     )
-    (SORTIE / "sitemap.xml").write_text(xml, encoding="utf-8")
+    (SORTIE / "a-propos.html").write_text(html, encoding="utf-8")
 
 
+def generer_404():
+    contenu = """
+  <h1>Page introuvable</h1>
+  <p>Cette page n'existe pas ou a changé d'adresse.</p>
+  <p><a href="index.html">Retour à l'accueil</a></p>"""
+    html = page("Page introuvable | Ressources Pix", "Page introuvable.", contenu)
+    # La 404 peut s'afficher depuis n'importe quelle adresse : liens absolus
+    for fichier in ("style.css", "index.html", "a-propos.html"):
+        html = html.replace(f'href="{fichier}"', f'href="{BASE_URL}{fichier}"')
+    (SORTIE / "404.html").write_text(html, encoding="utf-8")
 if __name__ == "__main__":
     SORTIE.mkdir(exist_ok=True)
     outils = charger_outils()
@@ -190,4 +213,8 @@ if __name__ == "__main__":
     for cle, infos in TACHES.items():
         generer_page_tache(cle, infos, outils)
     generer_sitemap(outils)
+    print("Site généré dans docs/")
+    generer_sitemap(outils)
+    generer_a_propos()
+    generer_404()
     print("Site généré dans docs/")
