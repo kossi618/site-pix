@@ -66,6 +66,7 @@ def page(titre, description, contenu):
   <title>{escape(titre)}</title>
   <meta name="description" content="{escape(description)}">
   <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="{BASE_URL}favicon.svg" type="image/svg+xml">
   <meta name="google-site-verification" content="1JW4u8S1OKE3u3ciZxw1cEHypC9Ni74TXUB9QNoRKU8" />
    <meta name="google-site-verification" content="1JW4u8S1OKE3u3ciZxw1cEHypC9Ni74TXUB9QNoRKU8" />
   <script data-goatcounter="https://kossi618-pix.goatcounter.com/count"async src="//gc.zgo.at/count.js"></script>
