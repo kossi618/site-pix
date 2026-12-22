@@ -1,6 +1,6 @@
 import json
 from pathlib import Path
-
+import sys
 import requests
 
 DONNEES = Path(__file__).parent / "data" / "outils.json"
@@ -39,21 +39,27 @@ def main():
     with open(DONNEES, encoding="utf-8") as f:
         outils = json.load(f)
 
-    problemes = []
+    casses = []
+    a_verifier = []
     for outil in outils:
         code, detail = tester(outil["lien"])
         etat = classer(code)
         infos = code if code is not None else detail
         print(f"[{etat}] {outil['nom']} ({infos})")
-        if etat != "OK" and outil["id"] not in VERIFIES_A_LA_MAIN:
-            problemes.append(outil["nom"])
+        if outil["id"] in VERIFIES_A_LA_MAIN:
+            continue
+        if etat == "CASSÉ":
+            casses.append(outil["nom"])
+        elif etat != "OK":
+            a_verifier.append(outil["nom"])
 
     print()
-    if problemes:
-        print(f"{len(problemes)} lien(s) à regarder : {', '.join(problemes)}")
-    else:
-        print("Tous les liens répondent correctement.")
-
+    if a_verifier:
+        print(f"À vérifier à la main : {', '.join(a_verifier)}")
+    if casses:
+        print(f"Liens cassés : {', '.join(casses)}")
+        sys.exit(1)
+    print("Aucun lien cassé.")
 
 if __name__ == "__main__":
     main()
