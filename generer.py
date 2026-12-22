@@ -41,6 +41,18 @@ TACHES = {
         "titre": "Trouver des images libres de droits",
         "intro": "Où trouver des images que l'on peut réutiliser légalement.",
     },
+        "collaborer-en-ligne": {
+        "titre": "Collaborer et s'organiser en ligne",
+        "intro": "Comment travailler à plusieurs sur un document et fixer une date.",
+    },
+    "proteger-sa-vie-privee": {
+        "titre": "Protéger sa vie privée en ligne",
+        "intro": "Comment voir ce que son navigateur ou ses applications révèlent.",
+    },
+    "creer-un-visuel": {
+        "titre": "Créer un schéma ou un visuel",
+        "intro": "Comment réaliser un diagramme, une affiche ou une présentation.",
+    },
 }
 DOMAINES = {
     "information-et-donnees": "Information et données",

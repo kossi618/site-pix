@@ -178,5 +178,77 @@
       "Cherche des images avec des mots-clés.",
       "Vérifie la licence indiquée avant de les utiliser."
     ]
+  },
+    {
+    "id": "google-docs",
+    "nom": "Google Docs",
+    "lien": "https://docs.google.com",
+    "domaine": "communication-et-collaboration",
+    "tache": "collaborer-en-ligne",
+    "description": "Traitement de texte en ligne où plusieurs personnes écrivent en même temps.",
+    "mode_emploi": [
+      "Crée un document, puis clique sur Partager.",
+      "Choisis si les personnes peuvent lire, commenter ou modifier."
+    ]
+  },
+  {
+    "id": "framadate",
+    "nom": "Framadate",
+    "lien": "https://framadate.org",
+    "domaine": "communication-et-collaboration",
+    "tache": "collaborer-en-ligne",
+    "description": "Sondage pour trouver une date de réunion qui convient à tout le monde.",
+    "mode_emploi": [
+      "Crée un sondage et propose plusieurs dates.",
+      "Envoie le lien aux participants, qui indiquent leurs disponibilités."
+    ]
+  },
+  {
+    "id": "cover-your-tracks",
+    "nom": "Cover Your Tracks",
+    "lien": "https://coveryourtracks.eff.org",
+    "domaine": "protection-et-securite",
+    "tache": "proteger-sa-vie-privee",
+    "description": "Teste si ton navigateur bloque les traceurs et s'il est facile à identifier.",
+    "mode_emploi": [
+      "Lance le test depuis la page d'accueil.",
+      "Lis le résultat : traceurs bloqués ou non, empreinte unique ou non."
+    ]
+  },
+  {
+    "id": "exodus-privacy",
+    "nom": "Exodus Privacy",
+    "lien": "https://exodus-privacy.eu.org",
+    "domaine": "protection-et-securite",
+    "tache": "proteger-sa-vie-privee",
+    "description": "Montre quels traceurs et quelles permissions contient une application Android.",
+    "mode_emploi": [
+      "Cherche le nom de l'application.",
+      "Regarde la liste des traceurs et des permissions demandées."
+    ]
+  },
+  {
+    "id": "diagrams-net",
+    "nom": "diagrams.net",
+    "lien": "https://app.diagrams.net",
+    "domaine": "creation-de-contenu",
+    "tache": "creer-un-visuel",
+    "description": "Outil gratuit pour dessiner des schémas, des organigrammes et des diagrammes.",
+    "mode_emploi": [
+      "Choisis où enregistrer ton schéma, ou travaille sur ton appareil.",
+      "Glisse les formes depuis la barre de gauche et relie-les."
+    ]
+  },
+  {
+    "id": "canva",
+    "nom": "Canva",
+    "lien": "https://www.canva.com",
+    "domaine": "creation-de-contenu",
+    "tache": "creer-un-visuel",
+    "description": "Outil en ligne pour créer des affiches, des présentations et des visuels à partir de modèles.",
+    "mode_emploi": [
+      "Choisis un modèle correspondant à ce que tu veux créer.",
+      "Modifie les textes et les images, puis télécharge le résultat."
+    ]
   }
 ]
