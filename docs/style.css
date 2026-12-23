@@ -20,9 +20,10 @@ article {
   margin: 1rem 0;
 }
 
-article h3 { margin-top: 0; }
+article h2 { margin-top: 0; }
 
 a { color: #1d4ed8; }
+
 header { padding-bottom: 1rem; border-bottom: 1px solid #e5e7eb; }
 header a { font-weight: bold; text-decoration: none; }
 
@@ -38,7 +39,10 @@ header a { font-weight: bold; text-decoration: none; }
 }
 .taches span { display: block; color: #6b7280; }
 
+.verif { color: #6b7280; font-size: 0.85rem; margin: 0.75rem 0 0; }
+
 footer { margin-top: 3rem; color: #6b7280; font-size: 0.9rem; }
+
 [hidden] { display: none !important; }
 
 #recherche {
@@ -50,6 +54,7 @@ footer { margin-top: 3rem; color: #6b7280; font-size: 0.9rem; }
   border-radius: 10px;
   box-sizing: border-box;
 }
+
 @media (prefers-color-scheme: dark) {
   body { color: #e5e7eb; background: #0f172a; }
   h1, a { color: #93c5fd; }
@@ -58,5 +63,4 @@ footer { margin-top: 3rem; color: #6b7280; font-size: 0.9rem; }
   .taches span, footer, .verif { color: #94a3b8; }
   #recherche { background: #1e293b; color: #e5e7eb; border-color: #475569; }
   #recherche::placeholder { color: #94a3b8; }
-  .verif { color: #6b7280; font-size: 0.85rem; margin: 0.75rem 0 0; }
 }

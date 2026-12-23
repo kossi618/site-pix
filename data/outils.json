@@ -9,7 +9,8 @@
     "mode_emploi": [
       "Tape le nom du lieu ou de la rue dans la barre de recherche.",
       "Compare les bâtiments et les routes avec la photo."
-    ]
+    ],
+    "verifie_le": "2026-12-23"
   },
   {
     "id": "tineye",
@@ -21,9 +22,10 @@
     "mode_emploi": [
       "Glisse l'image dans la zone prévue.",
       "Consulte les résultats pour trouver la source."
-    ]
+    ],
+    "verifie_le": "2026-12-23"
   },
-    {
+  {
     "id": "google-maps",
     "nom": "Google Maps",
     "lien": "https://www.google.com/maps",
@@ -33,7 +35,8 @@
     "mode_emploi": [
       "Cherche le lieu ou la zone supposée dans la barre de recherche.",
       "Passe en vue satellite ou Street View pour comparer avec la photo."
-    ]
+    ],
+    "verifie_le": "2026-12-23"
   },
   {
     "id": "google-lens",
@@ -45,7 +48,8 @@
     "mode_emploi": [
       "Importe l'image ou colle son adresse.",
       "Regarde les résultats visuels similaires et les pages qui l'utilisent."
-    ]
+    ],
+    "verifie_le": "2026-12-23"
   },
   {
     "id": "metadata2go",
@@ -57,7 +61,8 @@
     "mode_emploi": [
       "Envoie la photo sur le site.",
       "Cherche les champs de date de prise de vue et de position GPS."
-    ]
+    ],
+    "verifie_le": "2026-12-23"
   },
   {
     "id": "wayback-machine",
@@ -69,9 +74,10 @@
     "mode_emploi": [
       "Colle l'adresse de la page dans la barre de recherche.",
       "Choisis une date dans le calendrier pour voir la page à ce moment."
-    ]
+    ],
+    "verifie_le": "2026-12-23"
   },
-    {
+  {
     "id": "icann-lookup",
     "nom": "ICANN Lookup",
     "lien": "https://lookup.icann.org",
@@ -81,7 +87,8 @@
     "mode_emploi": [
       "Tape le nom de domaine du site, par exemple exemple.fr.",
       "Regarde la date de création et les informations d'enregistrement."
-    ]
+    ],
+    "verifie_le": "2026-12-23"
   },
   {
     "id": "fact-check-explorer",
@@ -93,7 +100,8 @@
     "mode_emploi": [
       "Tape l'affirmation ou quelques mots-clés.",
       "Lis les vérifications proposées et leur verdict."
-    ]
+    ],
+    "verifie_le": "2026-12-23"
   },
   {
     "id": "have-i-been-pwned",
@@ -105,7 +113,8 @@
     "mode_emploi": [
       "Saisis ton adresse e-mail.",
       "Si elle apparaît dans une fuite, change le mot de passe du compte concerné."
-    ]
+    ],
+    "verifie_le": "2026-12-23"
   },
   {
     "id": "cnil-mot-de-passe",
@@ -117,7 +126,8 @@
     "mode_emploi": [
       "Ouvre la page et utilise l'outil de génération.",
       "Retiens les critères : longueur, variété des caractères, mot de passe unique par compte."
-    ]
+    ],
+    "verifie_le": "2026-12-23"
   },
   {
     "id": "virustotal",
@@ -129,7 +139,8 @@
     "mode_emploi": [
       "Choisis l'onglet Fichier ou URL.",
       "Envoie le fichier ou colle le lien, puis lis le nombre de détections."
-    ]
+    ],
+    "verifie_le": "2026-12-23"
   },
   {
     "id": "photopea",
@@ -141,7 +152,8 @@
     "mode_emploi": [
       "Ouvre ton image depuis le menu Fichier.",
       "Retouche-la, puis exporte-la dans le format voulu."
-    ]
+    ],
+    "verifie_le": "2026-12-23"
   },
   {
     "id": "ilovepdf",
@@ -153,7 +165,8 @@
     "mode_emploi": [
       "Choisis l'opération souhaitée, par exemple convertir en PDF.",
       "Envoie ton fichier et télécharge le résultat."
-    ]
+    ],
+    "verifie_le": "2026-12-23"
   },
   {
     "id": "wikimedia-commons",
@@ -165,7 +178,8 @@
     "mode_emploi": [
       "Cherche le sujet de l'image.",
       "Ouvre le fichier et lis la licence et les conditions de réutilisation."
-    ]
+    ],
+    "verifie_le": "2026-12-23"
   },
   {
     "id": "pixabay",
@@ -177,9 +191,10 @@
     "mode_emploi": [
       "Cherche des images avec des mots-clés.",
       "Vérifie la licence indiquée avant de les utiliser."
-    ]
+    ],
+    "verifie_le": "2026-12-23"
   },
-    {
+  {
     "id": "google-docs",
     "nom": "Google Docs",
     "lien": "https://docs.google.com",
@@ -189,7 +204,8 @@
     "mode_emploi": [
       "Crée un document, puis clique sur Partager.",
       "Choisis si les personnes peuvent lire, commenter ou modifier."
-    ]
+    ],
+    "verifie_le": "2026-12-23"
   },
   {
     "id": "framadate",
@@ -201,7 +217,8 @@
     "mode_emploi": [
       "Crée un sondage et propose plusieurs dates.",
       "Envoie le lien aux participants, qui indiquent leurs disponibilités."
-    ]
+    ],
+    "verifie_le": "2026-12-23"
   },
   {
     "id": "cover-your-tracks",
@@ -213,7 +230,8 @@
     "mode_emploi": [
       "Lance le test depuis la page d'accueil.",
       "Lis le résultat : traceurs bloqués ou non, empreinte unique ou non."
-    ]
+    ],
+    "verifie_le": "2026-12-23"
   },
   {
     "id": "exodus-privacy",
@@ -225,7 +243,8 @@
     "mode_emploi": [
       "Cherche le nom de l'application.",
       "Regarde la liste des traceurs et des permissions demandées."
-    ]
+    ],
+    "verifie_le": "2026-12-23"
   },
   {
     "id": "diagrams-net",
@@ -237,7 +256,8 @@
     "mode_emploi": [
       "Choisis où enregistrer ton schéma, ou travaille sur ton appareil.",
       "Glisse les formes depuis la barre de gauche et relie-les."
-    ]
+    ],
+    "verifie_le": "2026-12-23"
   },
   {
     "id": "canva",
@@ -249,6 +269,7 @@
     "mode_emploi": [
       "Choisis un modèle correspondant à ce que tu veux créer.",
       "Modifie les textes et les images, puis télécharge le résultat."
-    ]
+    ],
+    "verifie_le": "2026-12-23"
   }
 ]
