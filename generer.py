@@ -93,14 +93,20 @@ def page(titre, description, contenu):
 </body>
 </html>"""
 
-
+def date_fr(iso):
+    annee, mois, jour = iso.split("-")
+    return f"{jour}/{mois}/{annee}"
 def fiche_html(outil):
     etapes = "".join(f"<li>{escape(e)}</li>" for e in outil["mode_emploi"])
+    verif = ""
+    if outil.get("verifie_le"):
+        verif = f'<p class="verif">Vérifié le {date_fr(outil["verifie_le"])}</p>'
     return f"""
     <article>
       <h2><a href="{escape(outil['lien'])}" target="_blank" rel="noopener">{escape(outil['nom'])}</a></h2>
       <p>{escape(outil['description'])}</p>
       <ol>{etapes}</ol>
+      {verif}
     </article>"""
 
 
